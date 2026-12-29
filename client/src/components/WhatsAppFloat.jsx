@@ -4,7 +4,13 @@ import { X } from "lucide-react";
 export default function WhatsAppFloat() {
   const phone = "971565474068";
   const message = "Hi, I would like to know more about CFC Trust.";
-  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const text = encodeURIComponent(message);
+  const query = `phone=${phone}&text=${text}`;
+  const url = mobile
+    ? `whatsapp://send?${query}`
+    : `https://web.whatsapp.com/send?${query}`;
   const [open, setOpen] = useState(false);
   const container = useRef(null);
   const trigger = useRef(null);
@@ -73,13 +79,21 @@ export default function WhatsAppFloat() {
           <p className="mb-4 text-sm text-slate-700">Welcome! How can we help you today?</p>
           <a
             href={url}
-            target="_blank"
+            target={mobile ? "_self" : "_blank"}
             rel="noopener noreferrer"
-            onClick={close}
+            onClick={mobile ? undefined : close}
             className="block rounded-full bg-[#087563] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#075E54]"
           >
             Start WhatsApp Chat
           </a>
+          {mobile && (
+            <a
+              href={`https://wa.me/${phone}?text=${text}`}
+              className="mt-3 block text-center text-sm text-slate-700 underline"
+            >
+              App didn’t open? Use the standard link
+            </a>
+          )}
         </div>
       </section>
     </div>
