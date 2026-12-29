@@ -2,15 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
 export default function WhatsAppFloat() {
-  const whatsappUrl = "https://wa.me/message/JHEUDATG6V4HO1";
-  const android = /Android/i.test(navigator.userAgent);
-  const mobile = android || /iPhone|iPad|iPod/i.test(navigator.userAgent)
-    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  // Let Android resolve the short link to either WhatsApp app.
-  const appUrl = android
-    ? whatsappUrl.replace("https:", "intent:") +
-      "#Intent;scheme=https;S.browser_fallback_url=" + encodeURIComponent(whatsappUrl) + ";end"
-    : whatsappUrl;
+  const phone = "971565474068";
+  const message = "Hi, I would like to know more about CFC Trust.";
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   const [open, setOpen] = useState(false);
   const container = useRef(null);
   const trigger = useRef(null);
@@ -78,22 +72,14 @@ export default function WhatsAppFloat() {
         <div className="p-5">
           <p className="mb-4 text-sm text-slate-700">Welcome! How can we help you today?</p>
           <a
-            href={appUrl}
-            target={mobile ? "_self" : "_blank"}
+            href={url}
+            target="_blank"
             rel="noopener noreferrer"
-            onClick={android ? undefined : close}
+            onClick={close}
             className="block rounded-full bg-[#087563] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#075E54]"
           >
             Start WhatsApp Chat
           </a>
-          {android && (
-            <a
-              href={whatsappUrl}
-              className="mt-3 block text-center text-sm text-slate-700 underline"
-            >
-              Use the standard WhatsApp link
-            </a>
-          )}
         </div>
       </section>
     </div>
