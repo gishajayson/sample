@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 
 export default function WhatsAppFloat() {
-  const phone = "971565474068";
+  const phone = "971502015811";
   const message = "Hi, I would like to know more about CFC Trust.";
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
