@@ -35,12 +35,16 @@
       "title": "Church Gathering",
       "description": "Moments from our church gatherings",
       "date": "2026-01-20",
-      "coverImage": "/gallery/gathering-cover.jpg",
+      "coverImage": "/gallery/cg_1.jpg",
       "pictures": [
-        { "id": 1, "src": "/gallery/gathering-1.jpg", "alt": "Church Gathering" },
-        { "id": 2, "src": "/gallery/gathering-2.jpg", "alt": "Church Gathering" },
-        { "id": 3, "src": "/gallery/gathering-3.jpg", "alt": "Church Gathering" },
-        { "id": 4, "src": "/gallery/gathering-4.jpg", "alt": "Church Gathering" }
+        { "id": 1, "src": "/gallery/cg_1.jpg", "alt": "Church Gathering photo 1" },
+        { "id": 2, "src": "/gallery/cg_2.jpg", "alt": "Church Gathering photo 2" },
+        { "id": 3, "src": "/gallery/cg_3.jpg", "alt": "Church Gathering photo 3" },
+        { "id": 4, "src": "/gallery/cg_4.jpg", "alt": "Church Gathering photo 4" },
+        { "id": 5, "src": "/gallery/cg_5.jpg", "alt": "Church Gathering photo 5" },
+        { "id": 6, "src": "/gallery/cg_6.JPG", "alt": "Church Gathering photo 6" },
+        { "id": 7, "src": "/gallery/cg_7.jpg", "alt": "Church Gathering photo 7" },
+        { "id": 8, "src": "/gallery/cg_8.jpg", "alt": "Church Gathering photo 8" }
       ]
     }
   ]
