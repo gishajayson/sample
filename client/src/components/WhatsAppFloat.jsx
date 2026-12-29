@@ -1,4 +1,4 @@
-/*export default function WhatsAppFloat() {
+export default function WhatsAppFloat() {
   const whatsappUrl = "https://wa.me/message/JHEUDATG6V4HO1";
 
   return (
@@ -6,7 +6,7 @@
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-5 right-5 z-50 flex items-center justify-center h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:opacity-90 transition"
+      className="fixed bottom-5 right-5 z-40 flex items-center justify-center h-14 w-14 rounded-full shadow-lg bg-[#25D366] hover:opacity-90 transition"
       aria-label="Chat with Christ Followers Church on WhatsApp"
       title="Chat on WhatsApp"
     >
@@ -23,8 +23,4 @@
       </svg>
     </a>
   );
-}*/
-
-export default function WhatsAppFloat() {
-  return null;
 }
