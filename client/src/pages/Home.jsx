@@ -98,8 +98,12 @@ function SectionHeader({ title, to, linkLabel = "View all" }) {
   );
 }
 
-// Meeting Card Component - Premium design with beige background
-function MeetingCard({ title, schedule, location, icon: Icon, variant = "default" }) {
+const venue = "Hall 2, Union Church Sharjah";
+const coordinates = "25.3496404,55.4040667";
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${coordinates}`;
+
+function MeetingCard({ title, schedule, online = false, icon: Icon, variant = "default" }) {
+  const LocationIcon = online ? Video : MapPin;
   const bgVariants = {
     default: "bg-gradient-to-br from-[#f5f0e8]/90 to-[#e8dfd1]/50 border-[#d4c9b8]",
     featured: "bg-gradient-to-br from-[#f5f0e8] to-[#e8dfd1] border-[#c4b8a5]"
@@ -132,9 +136,15 @@ function MeetingCard({ title, schedule, location, icon: Icon, variant = "default
 
         <div className="flex items-start gap-3">
           <div className="h-8 w-8 rounded-lg bg-[#f5f0e8] border border-[#d4c9b8] flex items-center justify-center flex-shrink-0">
-            <MapPin className="h-4 w-4 text-[#8b5a5a]" />
+            <LocationIcon className="h-4 w-4 text-[#8b5a5a]" />
           </div>
-          <span className="text-sm font-medium text-[#5c4a3d]/80 leading-relaxed pt-1.5">{location}</span>
+          <span className="text-sm font-medium text-[#5c4a3d]/80 leading-relaxed pt-1.5">
+            {online ? "Zoom / Online Platform" : (
+              <a href={directions} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-cfc-cta">
+                {venue} <ExternalLink className="inline h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            )}
+          </span>
         </div>
       </div>
     </div>
@@ -244,7 +254,6 @@ export default function Home() {
               <MeetingCard 
                 title="Main Meeting (Sharjah)"
                 schedule={{ day: "Sundays", time: "1:30 PM – 3:30 PM" }}
-                location="Hall 2, Sharjah Union Church"
                 variant="featured"
               />
               
@@ -252,14 +261,13 @@ export default function Home() {
                 <MeetingCard 
                   title="Online Meeting"
                   schedule={{ day: "Thursdays", time: "8:00 PM – 10:30 PM" }}
-                  location="Zoom / Online Platform"
+                  online
                   icon={Video}
                 />
                 
                 <MeetingCard 
                   title="Kid's Scripture Class"
                   schedule={{ day: "Sundays", time: "12:30 PM – 1:30 PM" }}
-                  location="Hall 2, Sharjah Union Church"
                   icon={BookOpen}
                 />
               </div>
@@ -267,8 +275,7 @@ export default function Home() {
               {/* Fasting Prayer - NEW */}
               <MeetingCard 
                 title="Fasting Prayer"
-                schedule={{ day: "Every 4th Saturday", ime: "10:00 AM" }}
-                location="Online Meeting"
+                schedule={{ day: "Every 4th Saturday", time: "10:00 AM" }}
                 icon={Moon}
                 variant="featured"
               />
@@ -303,6 +310,30 @@ export default function Home() {
               <CalendarPanel />
             </div>
           </div>
+        </section>
+
+        <section aria-labelledby="venue-title" className="mt-8 overflow-hidden rounded-2xl border border-[#d4c9b8] bg-[#f5f0e8]">
+          <div className="flex flex-wrap items-center justify-between gap-4 p-5 sm:p-6">
+            <div>
+              <h2 id="venue-title" className="flex items-center gap-2 text-xl font-bold text-cfc-dark">
+                <MapPin className="h-5 w-5 shrink-0 text-cfc-cta" aria-hidden="true" />
+                {venue}
+              </h2>
+              <p className="mt-1 text-sm text-[#5c4a3d]">Main Meeting, Kid’s Scripture Class and Fasting Prayer</p>
+            </div>
+            <a href={directions} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-cfc-dark px-5 py-3 text-sm font-semibold text-white hover:bg-cfc-cta">
+              Get directions <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+          <iframe
+            title="Map of Union Church Sharjah"
+            src={`https://www.google.com/maps?q=${coordinates}&z=17&output=embed`}
+            className="block h-64 w-full border-0 sm:h-80"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
         </section>
 
         {/* RECENT SERMONS + EVENTS - Premium Grid with beige */}
