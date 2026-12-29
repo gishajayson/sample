@@ -8,8 +8,8 @@ export default function WhatsAppFloat() {
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const text = encodeURIComponent(message);
   const query = `phone=${phone}&text=${text}`;
-  const url = mobile
-    ? `whatsapp://send?${query}`
+  const fallback = mobile
+    ? `https://wa.me/${phone}?text=${text}`
     : `https://web.whatsapp.com/send?${query}`;
   const [open, setOpen] = useState(false);
   const container = useRef(null);
@@ -78,22 +78,19 @@ export default function WhatsAppFloat() {
         <div className="p-5">
           <p className="mb-4 text-sm text-slate-700">Welcome! How can we help you today?</p>
           <a
-            href={url}
-            target={mobile ? "_self" : "_blank"}
-            rel="noopener noreferrer"
-            onClick={mobile ? undefined : close}
+            href={`whatsapp://send?${query}`}
             className="block rounded-full bg-[#087563] px-4 py-3 text-center text-sm font-semibold text-white hover:bg-[#075E54]"
           >
-            Start WhatsApp Chat
+            {mobile ? "Start WhatsApp Chat" : "Open WhatsApp Desktop"}
           </a>
-          {mobile && (
-            <a
-              href={`https://wa.me/${phone}?text=${text}`}
-              className="mt-3 block text-center text-sm text-slate-700 underline"
-            >
-              App didn’t open? Use the standard link
-            </a>
-          )}
+          <a
+            href={fallback}
+            target={mobile ? "_self" : "_blank"}
+            rel="noopener noreferrer"
+            className="mt-3 block text-center text-sm text-slate-700 underline"
+          >
+            {mobile ? "App didn’t open? Use the standard link" : "Use WhatsApp Web instead"}
+          </a>
         </div>
       </section>
     </div>
